@@ -1,0 +1,3235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DREAMJOURNEY - Problem-Based Skincare Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --warm-nude: #FFF6F2;
+            --soft-pink: #F4B6C2;
+            --dark-pink: #C48A9A;
+            --sage-green: #A8C3B1;
+            --dark-gray: #4A4A4A;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--warm-nude);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--dark-pink);
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: var(--dark-gray);
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--soft-pink);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(196, 138, 154, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: var(--dark-pink);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--soft-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(244, 182, 194, 0.2);
+        }
+
+        .btn-disabled {
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .highlight {
+            color: var(--dark-pink);
+            font-weight: 700;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Navigation Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(244, 182, 194, 0.95);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(74, 74, 74, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--dark-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--white);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--dark-pink);
+        }
+
+        .modal-title {
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+
+        /* Home Section */
+        #home {
+            background-color: var(--warm-nude);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+
+        .home-content h1 {
+            color: var(--dark-gray);
+            margin-bottom: 30px;
+        }
+
+        .home-content h1 span {
+            color: var(--dark-pink);
+        }
+
+        .home-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+        }
+
+        .home-image {
+            margin-top: 50px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(196, 138, 154, 0.15);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .home-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Journey Assessment Section */
+        #journey {
+            background-color: var(--warm-nude);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .journey-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--soft-pink);
+            z-index: 1;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--soft-pink);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border: 3px solid var(--warm-nude);
+        }
+
+        .step-circle.active {
+            background-color: var(--dark-pink);
+            transform: scale(1.2);
+        }
+
+        .step-text {
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .question-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(244, 182, 194, 0.1);
+            border: 2px solid var(--soft-pink);
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background-color: var(--warm-nude);
+            border: 2px solid var(--soft-pink);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .option:hover {
+            background-color: var(--soft-pink);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .option.selected {
+            background-color: var(--dark-pink);
+            color: var(--white);
+            border-color: var(--dark-pink);
+        }
+
+        .journey-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Education Section */
+        #education {
+            background-color: var(--white);
+        }
+
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .education-card {
+            background-color: var(--warm-nude);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(168, 195, 177, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .education-card:nth-child(even) {
+            background-color: var(--white);
+            border: 2px solid var(--soft-pink);
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(168, 195, 177, 0.2);
+        }
+
+        .education-icon {
+            font-size: 2.5rem;
+            color: var(--sage-green);
+            margin-bottom: 20px;
+        }
+
+        .highlight-info {
+            background-color: rgba(244, 182, 194, 0.2);
+            border-left: 4px solid var(--soft-pink);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Consultation Section */
+        #consultation {
+            background-color: var(--warm-nude);
+        }
+
+        .consultation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .consultation-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .chat-box {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(196, 138, 154, 0.1);
+            border: 2px solid var(--dark-pink);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: var(--warm-nude);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--dark-pink);
+            box-shadow: 0 0 0 3px rgba(196, 138, 154, 0.2);
+        }
+
+        .trust-icons {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            color: var(--sage-green);
+        }
+
+        .trust-icons i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .consultation-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(196, 138, 154, 0.2);
+        }
+
+        .consultation-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Recommendations Section */
+        #recommendations {
+            background-color: var(--warm-nude);
+        }
+
+        .recommendations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(244, 182, 194, 0.1);
+            border-bottom: 4px solid var(--soft-pink);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(244, 182, 194, 0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: var(--warm-nude);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-pink);
+            font-size: 3rem;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-badge {
+            background-color: var(--sage-green);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        /* Checkout Section */
+        #checkout {
+            background-color: var(--white);
+        }
+
+        .checkout-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .order-summary {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(196, 138, 154, 0.1);
+            border: 2px solid var(--dark-pink);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--soft-pink);
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: var(--dark-pink);
+        }
+
+        .checkout-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 30px;
+            color: var(--dark-gray);
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(196, 138, 154, 0.1);
+            border: 2px solid var(--dark-pink);
+            margin-top: 40px;
+            display: none;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            flex: 1;
+            min-width: 150px;
+            background-color: var(--warm-nude);
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            background-color: var(--soft-pink);
+            transform: translateY(-5px);
+        }
+
+        .payment-method.active {
+            background-color: var(--dark-pink);
+            color: var(--white);
+            border-color: var(--dark-pink);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .payment-instructions {
+            background-color: rgba(244, 182, 194, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--dark-pink);
+        }
+
+        .order-summary-payment {
+            background-color: var(--warm-nude);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .confirmation-buttons .btn {
+            flex: 1;
+        }
+
+        .success-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .success-icon i {
+            font-size: 4rem;
+            color: var(--sage-green);
+        }
+
+        /* Follow-up Section */
+        #followup {
+            background-color: var(--warm-nude);
+        }
+
+        /* STYLE DARI KODE KEDUA UNTUK TOMBOL-TOMBOL INTERAKTIF */
+        .followup-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .followup-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(196, 138, 154, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--soft-pink);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .followup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(196, 138, 154, 0.15);
+        }
+
+        .followup-icon {
+            font-size: 2.5rem;
+            color: var(--sage-green);
+            margin-bottom: 20px;
+        }
+
+        .followup-card h3 {
+            color: var(--dark-pink);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(244, 182, 194, 0.3);
+        }
+
+        .followup-card p {
+            flex-grow: 1;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Tombol dari kode kedua */
+        .btn-container {
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .action-btn {
+            background-color: var(--soft-pink);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        .action-btn:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 138, 154, 0.2);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Search Bar dari kode kedua */
+        .search-container {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--soft-pink);
+            box-shadow: 0 2px 8px rgba(244, 182, 194, 0.1);
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-box {
+            display: flex;
+            flex-grow: 1;
+            max-width: 500px;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--sage-green);
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--dark-pink);
+        }
+
+        .search-btn {
+            background-color: var(--sage-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-btn:hover {
+            background-color: var(--dark-pink);
+        }
+
+        /* Status Checkout dari kode kedua */
+        .checkout-status {
+            background-color: rgba(168, 195, 177, 0.1);
+            border: 1px solid var(--sage-green);
+            border-radius: 6px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .checkout-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark-gray);
+        }
+
+        .checkout-text i {
+            color: var(--sage-green);
+            font-size: 16px;
+        }
+
+        /* Modal untuk Feedback dari kode kedua */
+        .action-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(74, 74, 74, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-modal-content {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: modalFade 0.3s ease;
+            border-top: 4px solid var(--sage-green);
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .action-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(244, 182, 194, 0.3);
+        }
+
+        .action-modal-title {
+            font-size: 20px;
+            color: var(--dark-pink);
+            font-weight: 600;
+        }
+
+        .action-close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-gray);
+            transition: color 0.2s ease;
+        }
+
+        .action-close-btn:hover {
+            color: var(--dark-pink);
+        }
+
+        .action-modal-body {
+            margin-bottom: 25px;
+            color: var(--dark-gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .action-modal-body strong {
+            color: var(--dark-pink);
+        }
+
+        .action-modal-footer {
+            text-align: center;
+        }
+
+        .action-modal-action-btn {
+            background-color: var(--sage-green);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .action-modal-action-btn:hover {
+            background-color: var(--dark-pink);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--sage-green);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            display: flex;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Journey Progress Overview */
+        .journey-overview {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 20px rgba(168, 195, 177, 0.1);
+            border: 2px solid var(--soft-pink);
+        }
+
+        .journey-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .journey-step {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--warm-nude);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--dark-pink);
+        }
+
+        .journey-step.active {
+            background-color: rgba(244, 182, 194, 0.2);
+            transform: scale(1.05);
+        }
+
+        .journey-step-number {
+            font-size: 1.5rem;
+            color: var(--dark-pink);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Customer Journey Visualization */
+        .journey-visualization {
+            margin: 50px 0;
+            position: relative;
+            height: 200px;
+        }
+
+        .journey-path {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--soft-pink);
+            transform: translateY(-50%);
+        }
+
+        .journey-point {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--soft-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .journey-point.active {
+            background-color: var(--dark-pink);
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .journey-point:hover {
+            background-color: var(--dark-pink);
+        }
+
+        .journey-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--soft-pink);
+            color: var(--dark-gray);
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(74, 74, 74, 0.2);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--soft-pink);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(74, 74, 74, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .home-content {
+                padding-top: 40px;
+            }
+
+            .journey-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .journey-buttons .btn {
+                width: 100%;
+            }
+
+            .journey-point {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+
+            .journey-label {
+                font-size: 0.8rem;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .journey-steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+        <span id="notification-text">Item berhasil ditambahkan!</span>
+    </div>
+
+    <!-- Modal Konfirmasi -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle">Konfirmasi</h2>
+            <p id="modalMessage">Apakah Anda yakin?</p>
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn btn-primary" id="confirmAction">Ya</button>
+                <button class="btn btn-secondary" id="cancelAction">Tidak</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Subscribe -->
+    <div class="modal" id="subscribeModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeSubscribeModal">&times;</button>
+            <h2 class="modal-title">Berlangganan Update</h2>
+            <p>Dapatkan tips eksklusif dan update terbaru dari DREAMJOURNEY langsung di email Anda.</p>
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="email">Email Anda:</label>
+                <input type="email" class="form-control" id="subscribeEmail" placeholder="nama@email.com">
+            </div>
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;" id="submitSubscribe">Berlangganan</button>
+        </div>
+    </div>
+
+    <!-- Modal Customer Journey -->
+    <div class="modal" id="journeyModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeJourneyModal">&times;</button>
+            <h2 class="modal-title">Perjalanan Customer Journey Anda</h2>
+            <div id="journeyModalContent">
+                <!-- Content akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pembayaran Berhasil -->
+    <div class="modal" id="paymentConfirmationModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePaymentModal">&times;</button>
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title">Pembayaran Berhasil!</h2>
+            <div id="orderConfirmationDetails">
+                <!-- Detail konfirmasi akan muncul di sini -->
+            </div>
+            <div style="margin-top: 30px;">
+                <button class="btn btn-primary" id="viewOrderBtn">Lihat Detail Pesanan</button>
+                <button class="btn btn-secondary" id="backToHomeBtn">Kembali ke Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Feedback dari kode kedua -->
+    <div id="actionModal" class="action-modal">
+        <div class="action-modal-content">
+            <div class="action-modal-header">
+                <h3 class="action-modal-title" id="actionModalTitle">Judul Modal</h3>
+                <button class="action-close-btn" id="closeActionModal">&times;</button>
+            </div>
+            <div class="action-modal-body" id="actionModalBody">
+                Konten modal akan ditampilkan di sini.
+            </div>
+            <div class="action-modal-footer">
+                <button id="actionModalActionBtn" class="action-modal-action-btn">Oke</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">DREAM<span>JOURNEY</span></a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#education">Edukasi</a></li>
+                    <li><a href="#consultation">Konsultasi</a></li>
+                    <li><a href="#recommendations">Produk</a></li>
+                    <li><a href="#checkout">Checkout</a></li>
+                    <li><a href="#followup">Follow-up</a></li>
+                    <li><a href="#" id="viewJourneyBtn">Lihat Journey Saya</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="container">
+            <div class="home-content">
+                <h1>DREAM<span>JOURNEY</span><br><span class="highlight">Your Skin Journey</span> Dimulai Di Sini</h1>
+                <p>Platform skincare berbasis masalah yang membantu Anda memahami kebutuhan kulit sebelum memilih produk. Bukan sekadar beli, tapi kenali dulu.</p>
+                <p class="journey-description">DREAMJOURNEY dirancang sebagai perjalanan bertahap yang berorientasi pada pendampingan pelanggan dalam memahami permasalahan kulit sebelum melakukan pembelian.</p>
+                <div style="margin: 30px 0;">
+                    <a href="#journey" class="btn btn-primary" id="startJourneyBtn">Mulai Journey Anda</a>
+                    <button class="btn btn-secondary" id="learnMoreBtn" style="margin-left: 15px;">Pelajari Lebih Lanjut</button>
+                </div>
+                
+                <!-- Search Bar dari kode kedua -->
+                <div class="search-container">
+                    <div class="search-header">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Search produk, tips, atau konsultasi...">
+                            <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+                        </div>
+                        <div class="checkout-status">
+                            <div class="checkout-text">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Aktifitas Checkout sudah dapat digunakan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="home-image">
+                    <div style="height: 400px; background: linear-gradient(135deg, var(--soft-pink), var(--sage-green)); display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem; font-weight: 600; padding: 20px; text-align: center;">
+                        <div>
+                            <h3 style="color: white; margin-bottom: 20px;">Customer Journey Interaktif</h3>
+                            <p>Ikuti perjalanan untuk memahami kulit Anda sebelum memilih produk yang tepat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Assessment Section -->
+    <section id="journey">
+        <div class="container">
+            <div class="section-title">
+                <h2>Journey / Skin Assessment</h2>
+                <p>Ikuti proses penilaian kulit untuk mendapatkan rekomendasi yang tepat</p>
+            </div>
+            
+            <div class="journey-description">
+                <p>Setelah memasuki website, pelanggan diarahkan ke tahap pengenalan masalah kulit melalui konten edukatif yang disajikan secara terstruktur.</p>
+            </div>
+            
+            <!-- Visualisasi Customer Journey -->
+            <div class="journey-visualization">
+                <div class="journey-path"></div>
+                <div class="journey-point" style="left: 0%;" data-step="1">
+                    <span>1</span>
+                    <div class="journey-label">Kesadaran</div>
+                </div>
+                <div class="journey-point" style="left: 16.6%;" data-step="2">
+                    <span>2</span>
+                    <div class="journey-label">Pengenalan Masalah</div>
+                </div>
+                <div class="journey-point" style="left: 33.3%;" data-step="3">
+                    <span>3</span>
+                    <div class="journey-label">Eksplorasi & Validasi</div>
+                </div>
+                <div class="journey-point" style="left: 50%;" data-step="4">
+                    <span>4</span>
+                    <div class="journey-label">Konsultasi</div>
+                </div>
+                <div class="journey-point" style="left: 66.6%;" data-step="5">
+                    <span>5</span>
+                    <div class="journey-label">Pengambilan Keputusan</div>
+                </div>
+                <div class="journey-point" style="left: 83.3%;" data-step="6">
+                    <span>6</span>
+                    <div class="journey-label">Checkout</div>
+                </div>
+                <div class="journey-point" style="left: 100%;" data-step="7">
+                    <span>7</span>
+                    <div class="journey-label">Follow-up</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-step">
+                    <div class="step-circle active">1</div>
+                    <div class="step-text">Identifikasi</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">2</div>
+                    <div class="step-text">Analisis</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">3</div>
+                    <div class="step-text">Rekomendasi</div>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <h3 class="question-text" id="questionText">Apa masalah kulit utama yang Anda alami saat ini?</h3>
+                
+                <div class="options-container" id="optionsContainer">
+                    <div class="option" data-value="kulit-kering">Kulit kering & dehidrasi</div>
+                    <div class="option" data-value="kulit-berminyak">Kulit berminyak & berpori besar</div>
+                    <div class="option" data-value="jerawat">Jerawat & komedo</div>
+                    <div class="option" data-value="penuaan">Tanda penuaan & kerutan</div>
+                    <div class="option" data-value="sensitivitas">Sensitivitas & kemerahan</div>
+                    <div class="option" data-value="pigmentasi">Pigmentasi & noda hitam</div>
+                </div>
+                
+                <div class="journey-buttons">
+                    <button class="btn btn-primary" id="prevBtn" disabled>Sebelumnya</button>
+                    <button class="btn btn-secondary" id="nextBtn">Selanjutnya</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <div class="section-title">
+                <h2>Edukasi Masalah Kulit</h2>
+                <p>Pahami dulu, baru pilih produk. Kami beri pengetahuan sebelum keputusan.</p>
+            </div>
+            
+            <div class="journey-description">
+                <p>Pelanggan diberikan informasi awal mengenai berbagai permasalahan kulit beserta karakteristik dan faktor pemicunya. Tahap ini bertujuan untuk membantu pelanggan mengaitkan pengalaman pribadi mereka dengan informasi yang disediakan.</p>
+            </div>
+            
+            <div class="education-container">
+                <div class="education-card" data-education="kulit-kering">
+                    <div class="education-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Kulit Kering vs. Dehidrasi</h3>
+                    <p>Kulit kering kekurangan minyak alami, sedangkan kulit dehidrasi kekurangan air. Produk yang dibutuhkan berbeda.</p>
+                    <div class="highlight-info">
+                        <p><strong>Tips:</strong> Gunakan humektan untuk kulit dehidrasi dan emolien untuk kulit kering.</p>
+                    </div>
+                </div>
+                
+                <div class="education-card" data-education="jerawat">
+                    <div class="education-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Jerawat & Peradangan</h3>
+                    <p>Jerawat bukan hanya masalah remaja. Stres, hormon, dan pola makan juga berpengaruh pada kulit dewasa.</p>
+                    <div class="highlight-info">
+                        <p><strong>Tips:</strong> Jangan memencet jerawat! Gunakan produk dengan bahan anti-inflamasi.</p>
+                    </div>
+                </div>
+                
+                <div class="education-card" data-education="penuaan">
+                    <div class="education-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Perlindungan dari Sinar UV</h3>
+                    <p>80% tanda penuaan dini disebabkan oleh paparan sinar UV. Sunscreen adalah skincare terpenting.</p>
+                    <div class="highlight-info">
+                        <p><strong>Tips:</strong> Gunakan sunscreen setiap hari, bahkan saat di dalam ruangan.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <button class="btn btn-primary" id="continueToConsultationBtn">Lanjut ke Konsultasi</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section id="consultation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Konsultasi Ringan Digital</h2>
+                <p>Kami pahami kebutuhan kulit Anda melalui dialog interaktif</p>
+            </div>
+            
+            <div class="journey-description">
+                <p>Customer journey kemudian berlanjut ke tahap eksplorasi dan validasi kebutuhan. Pada tahap ini, pelanggan berinteraksi secara aktif dengan website melalui pertanyaan reflektif dan formulir identifikasi kondisi kulit.</p>
+            </div>
+            
+            <div class="consultation-container">
+                <div class="consultation-form">
+                    <div class="chat-box">
+                        <h3>Konsultasi Skin Journey</h3>
+                        <p>Jawab beberapa pertanyaan singkat untuk mendapatkan rekomendasi personal</p>
+                        
+                        <div class="form-group">
+                            <label for="skin-type">Jenis kulit Anda:</label>
+                            <select class="form-control" id="skin-type">
+                                <option value="">Pilih jenis kulit</option>
+                                <option value="normal">Normal</option>
+                                <option value="dry">Kering</option>
+                                <option value="oily">Berminyak</option>
+                                <option value="combination">Kombinasi</option>
+                                <option value="sensitive">Sensitif</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skin-concern">Masalah kulit utama:</label>
+                            <textarea class="form-control" id="skin-concern" rows="3" placeholder="Ceritakan masalah kulit yang ingin Anda atasi..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="current-routine">Rutinitas skincare saat ini:</label>
+                            <input type="text" class="form-control" id="current-routine" placeholder="Contoh: Cleanser, toner, moisturizer">
+                        </div>
+                        
+                        <button class="btn btn-secondary" style="width: 100%;" id="consultationBtn">Dapatkan Rekomendasi Personal</button>
+                        
+                        <div class="trust-icons">
+                            <i class="fas fa-lock"></i>
+                            <i class="fas fa-user-shield"></i>
+                            <i class="fas fa-heart"></i>
+                            <span>Konsultasi aman & privasi terjaga</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="consultation-image">
+                    <div style="height: 500px; background: linear-gradient(135deg, var(--dark-pink), var(--sage-green)); display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem; font-weight: 600; padding: 20px; text-align: center;">
+                        <div>
+                            <h3 style="color: white; margin-bottom: 20px;">Tahap Konsultasi</h3>
+                            <p>Berdasarkan hasil eksplorasi sebelumnya, pelanggan memperoleh rekomendasi perawatan dan produk yang sesuai dengan permasalahan kulit yang teridentifikasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section id="recommendations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Rekomendasi Produk (Bukan Katalog Umum)</h2>
+                <p>Produk yang direkomendasikan khusus untuk kebutuhan kulit Anda</p>
+            </div>
+            
+            <div class="journey-description">
+                <p>Setelah melalui proses edukasi dan konsultasi, pelanggan memasuki tahap pengambilan keputusan. Produk yang ditampilkan bukan merupakan katalog umum, melainkan hasil rekomendasi yang telah disesuaikan dengan kebutuhan pelanggan.</p>
+            </div>
+            
+            <div class="recommendations-container">
+                <div class="product-card" data-product="hydrafix">
+                    <div class="product-image">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-badge">Direkomendasikan untuk Anda</div>
+                        <h3 class="product-name">HydraFix Moisturizer</h3>
+                        <p class="product-desc">Pelembab intensif dengan hyaluronic acid untuk kulit kering dan dehidrasi.</p>
+                        <div class="summary-item">
+                            <span>Harga:</span>
+                            <span>Rp 245.000</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart" data-product="HydraFix Moisturizer" data-price="245000" style="width: 100%; margin-top: 10px;">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="clearskin">
+                    <div class="product-image">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-badge">Direkomendasikan untuk Anda</div>
+                        <h3 class="product-name">ClearSkin Serum</h3>
+                        <p class="product-desc">Serum dengan niacinamide & zinc untuk mengontrol minyak dan mengurangi pori.</p>
+                        <div class="summary-item">
+                            <span>Harga:</span>
+                            <span>Rp 189.000</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart" data-product="ClearSkin Serum" data-price="189000" style="width: 100%; margin-top: 10px;">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="sunguard">
+                    <div class="product-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-badge">Direkomendasikan untuk Anda</div>
+                        <h3 class="product-name">SunGuard SPF 50+</h3>
+                        <p class="product-desc">Sunscreen broad spectrum dengan tekstur ringan untuk penggunaan sehari-hari.</p>
+                        <div class="summary-item">
+                            <span>Harga:</span>
+                            <span>Rp 175.000</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart" data-product="SunGuard SPF 50+" data-price="175000" style="width: 100%; margin-top: 10px;">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <button class="btn btn-primary" id="goToCheckoutBtn">Lanjut ke Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pembelian & Checkout</h2>
+                <p>Langkah terakhir dari perjalanan skincare Anda</p>
+            </div>
+            
+            <div class="journey-description">
+                <p>Tahap checkout menjadi bagian akhir dari proses pembelian. Pelanggan diarahkan untuk menyelesaikan transaksi melalui sistem yang telah disediakan, baik melalui website maupun kanal pembelian yang terintegrasi.</p>
+            </div>
+            
+            <div class="checkout-container">
+                <div class="order-summary">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div id="cart-items">
+                        <!-- Item keranjang akan muncul di sini -->
+                    </div>
+                    <div class="summary-item" id="shipping-item">
+                        <span>Biaya Pengiriman</span>
+                        <span>Rp 15.000</span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>Total</span>
+                        <span id="total-price">Rp 0</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 30px;" id="checkoutBtn">Lanjut ke Pembayaran</button>
+                </div>
+                
+                <div class="checkout-form">
+                    <h3>Informasi Pengiriman</h3>
+                    
+                    <div class="form-group">
+                        <label for="fullname">Nama Lengkap:</label>
+                        <input type="text" class="form-control" id="fullname" placeholder="Nama lengkap penerima">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Alamat Pengiriman:</label>
+                        <textarea class="form-control" id="address" rows="3" placeholder="Alamat lengkap pengiriman"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon:</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="Nomor telepon aktif">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment">Metode Pembayaran:</label>
+                        <select class="form-control" id="payment">
+                            <option value="">Pilih metode pembayaran</option>
+                            <option value="bank">Transfer Bank</option>
+                            <option value="ewallet">E-Wallet</option>
+                            <option value="cod">COD (Bayar di Tempat)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Section (akan muncul setelah checkout) -->
+            <div class="payment-section" id="paymentSection">
+                <div class="payment-container">
+                    <h3>Pembayaran</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="bank">
+                            <i class="fas fa-university"></i>
+                            <span>Transfer Bank</span>
+                        </div>
+                        <div class="payment-method" data-method="ewallet">
+                            <i class="fas fa-wallet"></i>
+                            <span>E-Wallet</span>
+                        </div>
+                        <div class="payment-method" data-method="cod">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>COD (Bayar di Tempat)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-instructions" id="bankInstructions">
+                        <h4>Instruksi Transfer Bank</h4>
+                        <p>Transfer ke rekening berikut:</p>
+                        <div class="bank-details">
+                            <p><strong>Bank:</strong> BCA (Bank Central Asia)</p>
+                            <p><strong>Nomor Rekening:</strong> 1234 5678 9012</p>
+                            <p><strong>Atas Nama:</strong> DREAMJOURNEY Skincare</p>
+                            <p><strong>Jumlah Transfer:</strong> <span id="transferAmount">Rp 190.000</span></p>
+                        </div>
+                        <p class="note">Harap transfer tepat sesuai jumlah untuk proses verifikasi yang lebih cepat.</p>
+                    </div>
+                    
+                    <div class="payment-instructions" id="ewalletInstructions" style="display: none;">
+                        <h4>Instruksi E-Wallet</h4>
+                        <p>Scan QR Code berikut atau gunakan nomor tujuan:</p>
+                        <div class="ewallet-details">
+                            <div class="qrcode-placeholder">
+                                <div style="width: 200px; height: 200px; background: #f0f0f0; display: flex; justify-content: center; align-items: center; margin: 0 auto;">
+                                    <span>QR Code Pembayaran</span>
+                                </div>
+                            </div>
+                            <p><strong>Nomor Tujuan:</strong> 0812 3456 7890</p>
+                            <p><strong>Jumlah Transfer:</strong> <span id="ewalletAmount">Rp 190.000</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-instructions" id="codInstructions" style="display: none;">
+                        <h4>Instruksi COD (Cash on Delivery)</h4>
+                        <p>Anda dapat membayar saat produk sampai di alamat Anda.</p>
+                        <div class="cod-details">
+                            <p><strong>Jumlah yang harus dibayar:</strong> <span id="codAmount">Rp 190.000</span></p>
+                            <p><strong>Pembayaran diterima oleh:</strong> Kurir yang mengantar produk</p>
+                            <p><strong>Perhatian:</strong> Pastikan Anda memeriksa produk sebelum membayar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary-payment">
+                        <h4>Ringkasan Pesanan</h4>
+                        <div id="finalOrderSummary">
+                            <!-- Ringkasan pesanan akan muncul di sini -->
+                        </div>
+                    </div>
+                    
+                    <div class="confirmation-buttons">
+                        <button class="btn btn-primary" id="confirmPaymentBtn">Konfirmasi Pembayaran</button>
+                        <button class="btn btn-secondary" id="cancelPaymentBtn">Batalkan Pesanan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Follow-up Section dengan tombol interaktif dari kode kedua -->
+    <section id="followup">
+        <div class="container">
+            <div class="section-title">
+                <h2>After Purchase / Follow Up</h2>
+                <p>Perjalanan skincare Anda tidak berhenti setelah pembelian</p>
+            </div>
+            
+            <div class="journey-description">
+                <p>Dengan perancangan customer journey seperti ini, DREAMJOURNEY tidak hanya memfasilitasi proses pembelian, tetapi juga membangun pengalaman pelanggan yang terstruktur dan bermakna, sehingga hubungan pelanggan dapat berkembang secara berkelanjutan.</p>
+            </div>
+            
+            <!-- Container untuk kartu-kartu follow-up -->
+            <div class="followup-container">
+                <!-- Kartu Reminder Penggunaan -->
+                <div class="followup-card">
+                    <div class="followup-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Reminder Penggunaan</h3>
+                    <p>Kami akan mengingatkan jadwal penggunaan produk sesuai rutinitas yang telah direkomendasikan. Atur preferensi notifikasi dan jadwal pengingat sesuai kebutuhan Anda.</p>
+                    <div class="btn-container">
+                        <button id="reminderBtn" class="action-btn">
+                            <i class="fas fa-calendar-alt"></i> Atur Reminder
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kartu Tips Lanjutan -->
+                <div class="followup-card">
+                    <div class="followup-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Tips Lanjutan</h3>
+                    <p>Dapatkan tips eksklusif untuk perawatan kulit Anda: <strong>Dasetkas, tira, kutlukas, berkeskus, meneras, kulti, Ando</strong>. Tips ini disesuaikan dengan jenis kulit dan masalah spesifik Anda.</p>
+                    <div class="btn-container">
+                        <button id="tipsBtn" class="action-btn">
+                            <i class="fas fa-book-open"></i> Lihat Tips
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kartu Check-in Progress -->
+                <div class="followup-card">
+                    <div class="followup-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Check-in Progress</h3>
+                    <p>Dalam 2 minggu, kami akan menanyakan perkembangan kulit Anda dan menyesuaikan rekomendasi jika perlu. Lakukan check-in secara berkala untuk pantau perkembangan.</p>
+                    <div class="btn-container">
+                        <button id="checkinBtn" class="action-btn">
+                            <i class="fas fa-user-check"></i> Mulai Check-in
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kartu Rekomendasi Personal -->
+                <div class="followup-card">
+                    <div class="followup-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Rekomendasi Personal</h3>
+                    <p>Dapatkan rekomendasi produk dan perawatan yang disesuaikan dengan jenis kulit, kondisi, dan tujuan perawatan Anda. Rekomendasi kami diperbarui secara berkala berdasarkan perkembangan kulit Anda.</p>
+                    <div class="btn-container">
+                        <button id="recommendationBtn" class="action-btn">
+                            <i class="fas fa-magic"></i> Lihat Rekomendasi
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn btn-secondary" id="subscribeBtn">Subscribe untuk Update & Tips</button>
+                <button class="btn btn-primary" id="completeJourneyBtn" style="margin-left: 15px;">Selesaikan Journey</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">DREAM<span>JOURNEY</span></div>
+                <p>Problem-Based Skincare Platform</p>
+                <p>Membantu Anda memahami kulit sebelum memilih produk yang tepat.</p>
+                
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#education">Edukasi</a></li>
+                    <li><a href="#consultation">Konsultasi</a></li>
+                    <li><a href="#recommendations">Produk</a></li>
+                    <li><a href="#checkout">Checkout</a></li>
+                    <li><a href="#followup">Follow-up</a></li>
+                </ul>
+                
+                <div class="copyright">
+                    &copy; 2023 DREAMJOURNEY - Problem-Based Skincare Platform. Untuk presentasi akademis.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Platform DREAMJOURNEY -->
+    <script>
+        // Data untuk aplikasi
+        let cart = [];
+        let currentQuestion = 1;
+        let skinAssessment = {
+            skinType: '',
+            mainConcern: '',
+            severity: '',
+            goal: '',
+            journeyProgress: {
+                awareness: false,
+                problemIdentification: false,
+                exploration: false,
+                consultation: false,
+                decisionMaking: false,
+                checkout: false,
+                followUp: false
+            }
+        };
+        
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+
+        function initApp() {
+            // Setup mobile menu
+            setupMobileMenu();
+            
+            // Setup smooth scrolling
+            setupSmoothScrolling();
+            
+            // Setup journey assessment
+            setupJourneyAssessment();
+            
+            // Setup konsultasi
+            setupConsultation();
+            
+            // Setup keranjang belanja
+            setupCart();
+            
+            // Setup checkout
+            setupCheckout();
+            
+            // Setup payment
+            setupPayment();
+            
+            // Setup modal
+            setupModals();
+            
+            // Setup subscribe
+            setupSubscribe();
+            
+            // Setup journey visualization
+            setupJourneyVisualization();
+            
+            // Setup section observer untuk animasi
+            setupSectionObserver();
+            
+            // Setup tombol-tombol navigasi
+            setupNavigationButtons();
+            
+            // Setup tombol-tombol dari kode kedua
+            setupFollowUpButtons();
+            
+            // Load cart dari localStorage
+            loadCart();
+            
+            // Update tampilan cart
+            updateCartDisplay();
+            
+            // Update journey progress
+            updateJourneyProgress();
+        }
+
+        function setupMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+
+        function setupSmoothScrolling() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        function setupJourneyAssessment() {
+            const options = document.querySelectorAll('.option');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressSteps = document.querySelectorAll('.step-circle');
+            const questionText = document.getElementById('questionText');
+            const optionsContainer = document.getElementById('optionsContainer');
+            
+            // Data pertanyaan
+            const questions = [
+                {
+                    text: "Apa masalah kulit utama yang Anda alami saat ini?",
+                    options: [
+                        "Kulit kering & dehidrasi",
+                        "Kulit berminyak & berpori besar",
+                        "Jerawat & komedo",
+                        "Tanda penuaan & kerutan",
+                        "Sensitivitas & kemerahan",
+                        "Pigmentasi & noda hitam"
+                    ]
+                },
+                {
+                    text: "Seberapa parah masalah kulit tersebut?",
+                    options: [
+                        "Ringan (hampir tidak terlihat)",
+                        "Sedang (terlihat tapi tidak mengganggu)",
+                        "Parah (sangat mengganggu)"
+                    ]
+                },
+                {
+                    text: "Apa tujuan utama perawatan kulit Anda?",
+                    options: [
+                        "Memperbaiki kondisi kulit",
+                        "Mencegah masalah kulit",
+                        "Perawatan rutin",
+                        "Meningkatkan penampilan"
+                    ]
+                }
+            ];
+            
+            // Update tampilan pertanyaan
+            function updateQuestion() {
+                questionText.textContent = questions[currentQuestion - 1].text;
+                optionsContainer.innerHTML = '';
+                
+                questions[currentQuestion - 1].options.forEach(option => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.textContent = option;
+                    optionElement.addEventListener('click', () => {
+                        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                        optionElement.classList.add('selected');
+                        
+                        // Simpan jawaban
+                        if (currentQuestion === 1) {
+                            skinAssessment.mainConcern = option;
+                            // Tandai tahap problem identification sebagai selesai
+                            skinAssessment.journeyProgress.problemIdentification = true;
+                            updateJourneyProgress();
+                            updateJourneyVisualization();
+                        } else if (currentQuestion === 2) {
+                            skinAssessment.severity = option;
+                        } else if (currentQuestion === 3) {
+                            skinAssessment.goal = option;
+                        }
+                        
+                        nextBtn.disabled = false;
+                    });
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                // Update progress bar
+                progressSteps.forEach((step, index) => {
+                    if (index < currentQuestion) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+                
+                // Update tombol
+                prevBtn.disabled = currentQuestion === 1;
+                nextBtn.textContent = currentQuestion === questions.length ? 'Lihat Rekomendasi' : 'Selanjutnya';
+            }
+            
+            // Tombol sebelumnya
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestion > 1) {
+                    currentQuestion--;
+                    updateQuestion();
+                }
+            });
+            
+            // Tombol selanjutnya
+            nextBtn.addEventListener('click', () => {
+                if (currentQuestion < questions.length) {
+                    currentQuestion++;
+                    updateQuestion();
+                } else {
+                    // Tampilkan rekomendasi
+                    showNotification('Assessment kulit selesai! Lihat rekomendasi produk untuk Anda.');
+                    // Tandai tahap exploration sebagai selesai
+                    skinAssessment.journeyProgress.exploration = true;
+                    updateJourneyProgress();
+                    updateJourneyVisualization();
+                    // Scroll ke bagian rekomendasi
+                    setTimeout(() => {
+                        document.querySelector('#recommendations').scrollIntoView({ behavior: 'smooth' });
+                    }, 1500);
+                }
+            });
+            
+            // Tombol mulai journey dari home
+            document.getElementById('startJourneyBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                // Tandai tahap awareness sebagai selesai
+                skinAssessment.journeyProgress.awareness = true;
+                updateJourneyProgress();
+                updateJourneyVisualization();
+                // Scroll ke bagian journey
+                document.querySelector('#journey').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Tombol pelajari lebih lanjut
+            document.getElementById('learnMoreBtn').addEventListener('click', function() {
+                showNotification('DREAMJOURNEY adalah platform skincare berbasis masalah yang membantu Anda memahami kebutuhan kulit sebelum memilih produk.');
+            });
+            
+            // Inisialisasi pertanyaan pertama
+            updateQuestion();
+        }
+
+        function setupConsultation() {
+            const consultationBtn = document.getElementById('consultationBtn');
+            
+            consultationBtn.addEventListener('click', function() {
+                const skinType = document.getElementById('skin-type').value;
+                const skinConcern = document.getElementById('skin-concern').value;
+                const currentRoutine = document.getElementById('current-routine').value;
+                
+                if (!skinType || !skinConcern) {
+                    showNotification('Harap lengkapi jenis kulit dan masalah kulit utama terlebih dahulu.');
+                    return;
+                }
+                
+                // Simpan data konsultasi
+                skinAssessment.skinType = skinType;
+                
+                // Tandai tahap consultation sebagai selesai
+                skinAssessment.journeyProgress.consultation = true;
+                updateJourneyProgress();
+                updateJourneyVisualization();
+                
+                // Tampilkan modal konfirmasi
+                showConfirmationModal(
+                    'Konfirmasi Konsultasi',
+                    'Apakah Anda yakin dengan jawaban konsultasi Anda?',
+                    function() {
+                        showNotification('Konsultasi berhasil! Sistem sedang menganalisis rekomendasi untuk Anda.');
+                        // Scroll ke bagian rekomendasi
+                        setTimeout(() => {
+                            document.querySelector('#recommendations').scrollIntoView({ behavior: 'smooth' });
+                        }, 1500);
+                    }
+                );
+            });
+            
+            // Tombol lanjut ke konsultasi dari edukasi
+            document.getElementById('continueToConsultationBtn').addEventListener('click', function() {
+                // Tandai tahap exploration sebagai selesai
+                skinAssessment.journeyProgress.exploration = true;
+                updateJourneyProgress();
+                updateJourneyVisualization();
+                // Scroll ke bagian konsultasi
+                document.querySelector('#consultation').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        function setupCart() {
+            // Event delegation untuk tombol tambah ke keranjang
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const product = e.target.getAttribute('data-product');
+                    const price = parseInt(e.target.getAttribute('data-price'));
+                    
+                    addToCart(product, price);
+                    
+                    // Tandai tahap decision making sebagai selesai
+                    skinAssessment.journeyProgress.decisionMaking = true;
+                    updateJourneyProgress();
+                    updateJourneyVisualization();
+                }
+            });
+        }
+
+        function addToCart(product, price) {
+            // Cek apakah produk sudah ada di keranjang
+            const existingItem = cart.find(item => item.product === product);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    product: product,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            // Simpan ke localStorage
+            saveCart();
+            
+            // Update tampilan
+            updateCartDisplay();
+            
+            // Tampilkan notifikasi
+            showNotification(`${product} berhasil ditambahkan ke keranjang!`);
+        }
+
+        function removeFromCart(product) {
+            cart = cart.filter(item => item.product !== product);
+            saveCart();
+            updateCartDisplay();
+            showNotification(`${product} dihapus dari keranjang.`);
+        }
+
+        function saveCart() {
+            localStorage.setItem('dreamjourney_cart', JSON.stringify(cart));
+            localStorage.setItem('dreamjourney_assessment', JSON.stringify(skinAssessment));
+        }
+
+        function loadCart() {
+            const savedCart = localStorage.getItem('dreamjourney_cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+            
+            const savedAssessment = localStorage.getItem('dreamjourney_assessment');
+            if (savedAssessment) {
+                skinAssessment = JSON.parse(savedAssessment);
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            
+            if (!cartItemsContainer || !totalPriceElement) return;
+            
+            // Kosongkan container
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="cart-empty"><p>Keranjang Anda masih kosong.</p></div>';
+                totalPriceElement.textContent = 'Rp 0';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'summary-item';
+                itemElement.innerHTML = `
+                    <div>
+                        <strong>${item.product}</strong>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            ${item.quantity} x Rp ${item.price.toLocaleString()}
+                        </div>
+                    </div>
+                    <div>
+                        <strong>Rp ${itemTotal.toLocaleString()}</strong>
+                        <button class="remove-item" data-product="${item.product}" style="margin-left: 10px; background: none; border: none; color: var(--dark-pink); cursor: pointer;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+            
+            // Tambahkan event listener untuk tombol hapus
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    removeFromCart(product);
+                });
+            });
+            
+            // Tambahkan biaya pengiriman
+            const shipping = 15000;
+            total += shipping;
+            
+            // Update total
+            totalPriceElement.textContent = `Rp ${total.toLocaleString()}`;
+        }
+
+        function setupCheckout() {
+            // Tombol lanjut ke checkout dari rekomendasi
+            document.getElementById('goToCheckoutBtn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showNotification('Tambahkan produk ke keranjang terlebih dahulu sebelum checkout.');
+                    return;
+                }
+                
+                // Tandai tahap decision making sebagai selesai
+                skinAssessment.journeyProgress.decisionMaking = true;
+                updateJourneyProgress();
+                updateJourneyVisualization();
+                
+                // Scroll ke checkout
+                document.querySelector('#checkout').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        function setupPayment() {
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+            const cancelPaymentBtn = document.getElementById('cancelPaymentBtn');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const paymentSection = document.getElementById('paymentSection');
+            const viewOrderBtn = document.getElementById('viewOrderBtn');
+            const backToHomeBtn = document.getElementById('backToHomeBtn');
+            
+            // Event listener untuk tombol checkout
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showNotification('Keranjang Anda kosong. Tambahkan produk terlebih dahulu.');
+                    return;
+                }
+                
+                // Validasi form checkout
+                const fullname = document.getElementById('fullname').value;
+                const address = document.getElementById('address').value;
+                const phone = document.getElementById('phone').value;
+                const payment = document.getElementById('payment').value;
+                
+                if (!fullname || !address || !phone || !payment) {
+                    showNotification('Harap lengkapi semua informasi pengiriman dan pembayaran.');
+                    return;
+                }
+                
+                // Tampilkan section pembayaran
+                showPaymentSection();
+                
+                // Update ringkasan pesanan terakhir
+                updateFinalOrderSummary();
+                
+                // Set metode pembayaran default sesuai pilihan di form
+                updatePaymentInstructions(payment);
+                
+                // Update visual metode pembayaran yang aktif
+                paymentMethods.forEach(method => {
+                    method.classList.remove('active');
+                    if (method.getAttribute('data-method') === payment) {
+                        method.classList.add('active');
+                    }
+                });
+            });
+            
+            // Event listener untuk pilih metode pembayaran
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Hapus active class dari semua metode
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    // Tambah active class ke metode yang dipilih
+                    this.classList.add('active');
+                    
+                    const methodType = this.getAttribute('data-method');
+                    updatePaymentInstructions(methodType);
+                });
+            });
+            
+            // Event listener untuk konfirmasi pembayaran
+            confirmPaymentBtn.addEventListener('click', function() {
+                showConfirmationModal(
+                    'Konfirmasi Pembayaran',
+                    'Apakah Anda yakin ingin melanjutkan pembayaran?',
+                    function() {
+                        // Proses pembayaran
+                        processPayment();
+                    }
+                );
+            });
+            
+            // Event listener untuk batalkan pembayaran
+            cancelPaymentBtn.addEventListener('click', function() {
+                showConfirmationModal(
+                    'Batalkan Pesanan',
+                    'Apakah Anda yakin ingin membatalkan pesanan?',
+                    function() {
+                        showNotification('Pesanan telah dibatalkan.');
+                        hidePaymentSection();
+                    }
+                );
+            });
+            
+            // Event listener untuk tombol di modal konfirmasi
+            viewOrderBtn.addEventListener('click', function() {
+                document.getElementById('paymentConfirmationModal').style.display = 'none';
+                // Scroll ke follow-up section
+                document.querySelector('#followup').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            backToHomeBtn.addEventListener('click', function() {
+                document.getElementById('paymentConfirmationModal').style.display = 'none';
+                // Scroll ke home
+                document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        function showPaymentSection() {
+            const paymentSection = document.getElementById('paymentSection');
+            paymentSection.style.display = 'block';
+            
+            // Scroll ke section pembayaran
+            setTimeout(() => {
+                paymentSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+
+        function hidePaymentSection() {
+            const paymentSection = document.getElementById('paymentSection');
+            paymentSection.style.display = 'none';
+        }
+
+        function updatePaymentInstructions(method) {
+            // Sembunyikan semua instruksi
+            document.getElementById('bankInstructions').style.display = 'none';
+            document.getElementById('ewalletInstructions').style.display = 'none';
+            document.getElementById('codInstructions').style.display = 'none';
+            
+            // Tampilkan instruksi sesuai metode
+            if (method === 'bank') {
+                document.getElementById('bankInstructions').style.display = 'block';
+                // Update jumlah transfer
+                const total = calculateTotal();
+                document.getElementById('transferAmount').textContent = `Rp ${total.toLocaleString()}`;
+            } else if (method === 'ewallet') {
+                document.getElementById('ewalletInstructions').style.display = 'block';
+                const total = calculateTotal();
+                document.getElementById('ewalletAmount').textContent = `Rp ${total.toLocaleString()}`;
+            } else if (method === 'cod') {
+                document.getElementById('codInstructions').style.display = 'block';
+                const total = calculateTotal();
+                document.getElementById('codAmount').textContent = `Rp ${total.toLocaleString()}`;
+            }
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+            });
+            total += 15000; // Biaya pengiriman
+            return total;
+        }
+
+        function updateFinalOrderSummary() {
+            const container = document.getElementById('finalOrderSummary');
+            let html = '';
+            
+            if (cart.length === 0) {
+                html = '<p>Keranjang kosong</p>';
+            } else {
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    html += `
+                        <div class="summary-item">
+                            <span>${item.product} (${item.quantity}x)</span>
+                            <span>Rp ${itemTotal.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+                
+                const subtotal = calculateTotal() - 15000;
+                const shipping = 15000;
+                const total = calculateTotal();
+                
+                html += `
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span>Rp ${subtotal.toLocaleString()}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Biaya Pengiriman</span>
+                        <span>Rp ${shipping.toLocaleString()}</span>
+                    </div>
+                    <div class="summary-item" style="font-weight: bold; font-size: 1.2rem;">
+                        <span>Total</span>
+                        <span>Rp ${total.toLocaleString()}</span>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function processPayment() {
+            // Generate order ID
+            const orderId = 'DJ-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            const total = calculateTotal();
+            
+            // Tampilkan modal konfirmasi
+            const modal = document.getElementById('paymentConfirmationModal');
+            const detailsContainer = document.getElementById('orderConfirmationDetails');
+            
+            detailsContainer.innerHTML = `
+                <p><strong>Order ID:</strong> ${orderId}</p>
+                <p><strong>Tanggal:</strong> ${new Date().toLocaleDateString('id-ID')}</p>
+                <p><strong>Total Pembayaran:</strong> Rp ${total.toLocaleString()}</p>
+                <p><strong>Status:</strong> Pembayaran Berhasil</p>
+                <p style="margin-top: 20px;">Pesanan Anda sedang diproses. Anda akan mendapatkan notifikasi saat pesanan dikirim.</p>
+            `;
+            
+            modal.style.display = 'flex';
+            
+            // Tandai tahap checkout sebagai selesai
+            skinAssessment.journeyProgress.checkout = true;
+            updateJourneyProgress();
+            updateJourneyVisualization();
+            
+            // Kosongkan keranjang
+            cart = [];
+            saveCart();
+            updateCartDisplay();
+            
+            // Sembunyikan section pembayaran
+            hidePaymentSection();
+            
+            // Reset form checkout
+            document.getElementById('fullname').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('payment').value = '';
+            
+            // Tampilkan notifikasi
+            showNotification('Pembayaran berhasil! Pesanan Anda sedang diproses.');
+        }
+
+        function setupModals() {
+            const confirmationModal = document.getElementById('confirmationModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const cancelActionBtn = document.getElementById('cancelAction');
+            
+            // Tutup modal
+            closeModalBtn.addEventListener('click', closeConfirmationModal);
+            cancelActionBtn.addEventListener('click', closeConfirmationModal);
+            
+            // Tutup modal saat klik di luar
+            confirmationModal.addEventListener('click', function(e) {
+                if (e.target === confirmationModal) {
+                    closeConfirmationModal();
+                }
+            });
+            
+            // Modal subscribe
+            const subscribeModal = document.getElementById('subscribeModal');
+            const closeSubscribeModalBtn = document.getElementById('closeSubscribeModal');
+            
+            closeSubscribeModalBtn.addEventListener('click', function() {
+                subscribeModal.style.display = 'none';
+            });
+            
+            subscribeModal.addEventListener('click', function(e) {
+                if (e.target === subscribeModal) {
+                    subscribeModal.style.display = 'none';
+                }
+            });
+            
+            // Modal journey
+            const journeyModal = document.getElementById('journeyModal');
+            const closeJourneyModalBtn = document.getElementById('closeJourneyModal');
+            
+            closeJourneyModalBtn.addEventListener('click', function() {
+                journeyModal.style.display = 'none';
+            });
+            
+            journeyModal.addEventListener('click', function(e) {
+                if (e.target === journeyModal) {
+                    journeyModal.style.display = 'none';
+                }
+            });
+            
+            // Modal payment confirmation
+            const paymentModal = document.getElementById('paymentConfirmationModal');
+            const closePaymentModalBtn = document.getElementById('closePaymentModal');
+            
+            closePaymentModalBtn.addEventListener('click', function() {
+                paymentModal.style.display = 'none';
+            });
+            
+            paymentModal.addEventListener('click', function(e) {
+                if (e.target === paymentModal) {
+                    paymentModal.style.display = 'none';
+                }
+            });
+            
+            // Modal action dari kode kedua
+            const actionModal = document.getElementById('actionModal');
+            const closeActionModalBtn = document.getElementById('closeActionModal');
+            const actionModalActionBtn = document.getElementById('actionModalActionBtn');
+            
+            closeActionModalBtn.addEventListener('click', function() {
+                actionModal.style.display = 'none';
+            });
+            
+            actionModalActionBtn.addEventListener('click', function() {
+                actionModal.style.display = 'none';
+            });
+            
+            actionModal.addEventListener('click', function(e) {
+                if (e.target === actionModal) {
+                    actionModal.style.display = 'none';
+                }
+            });
+        }
+
+        function showConfirmationModal(title, message, confirmCallback) {
+            const modal = document.getElementById('confirmationModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const confirmActionBtn = document.getElementById('confirmAction');
+            
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            
+            // Hapus event listener sebelumnya
+            const newConfirmBtn = confirmActionBtn.cloneNode(true);
+            confirmActionBtn.parentNode.replaceChild(newConfirmBtn, confirmActionBtn);
+            
+            // Tambah event listener baru
+            newConfirmBtn.addEventListener('click', function() {
+                confirmCallback();
+                closeConfirmationModal();
+            });
+            
+            // Tampilkan modal
+            modal.style.display = 'flex';
+        }
+
+        function closeConfirmationModal() {
+            document.getElementById('confirmationModal').style.display = 'none';
+        }
+
+        function setupSubscribe() {
+            const subscribeBtn = document.getElementById('subscribeBtn');
+            const submitSubscribeBtn = document.getElementById('submitSubscribe');
+            
+            // Buka modal subscribe
+            subscribeBtn.addEventListener('click', function() {
+                document.getElementById('subscribeModal').style.display = 'flex';
+            });
+            
+            // Submit subscribe
+            submitSubscribeBtn.addEventListener('click', function() {
+                const email = document.getElementById('subscribeEmail').value;
+                
+                if (!email || !email.includes('@')) {
+                    showNotification('Harap masukkan email yang valid.');
+                    return;
+                }
+                
+                showNotification(`Terima kasih! Email ${email} telah berlangganan update DREAMJOURNEY.`);
+                document.getElementById('subscribeModal').style.display = 'none';
+                document.getElementById('subscribeEmail').value = '';
+                
+                // Tandai tahap follow-up sebagai selesai
+                skinAssessment.journeyProgress.followUp = true;
+                updateJourneyProgress();
+                updateJourneyVisualization();
+            });
+        }
+
+        function setupJourneyVisualization() {
+            // Event listener untuk titik-titik journey
+            document.querySelectorAll('.journey-point').forEach(point => {
+                point.addEventListener('click', function() {
+                    const step = this.getAttribute('data-step');
+                    showJourneyStepDetails(step);
+                });
+            });
+            
+            // Tombol lihat journey
+            document.getElementById('viewJourneyBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                showJourneyOverview();
+            });
+            
+            // Tombol selesaikan journey
+            document.getElementById('completeJourneyBtn').addEventListener('click', function() {
+                // Tandai semua tahap sebagai selesai
+                for (let key in skinAssessment.journeyProgress) {
+                    skinAssessment.journeyProgress[key] = true;
+                }
+                updateJourneyProgress();
+                updateJourneyVisualization();
+                saveCart();
+                
+                showConfirmationModal(
+                    'Selamat!',
+                    'Anda telah menyelesaikan perjalanan customer journey DREAMJOURNEY. Apakah Anda ingin memulai kembali?',
+                    function() {
+                        // Reset journey
+                        skinAssessment = {
+                            skinType: '',
+                            mainConcern: '',
+                            severity: '',
+                            goal: '',
+                            journeyProgress: {
+                                awareness: true,
+                                problemIdentification: false,
+                                exploration: false,
+                                consultation: false,
+                                decisionMaking: false,
+                                checkout: false,
+                                followUp: false
+                            }
+                        };
+                        updateJourneyProgress();
+                        updateJourneyVisualization();
+                        saveCart();
+                        showNotification('Journey telah direset. Mulai kembali dari awal!');
+                        document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
+                    }
+                );
+            });
+        }
+
+        function updateJourneyVisualization() {
+            // Update visualisasi journey
+            document.querySelectorAll('.journey-point').forEach(point => {
+                const step = point.getAttribute('data-step');
+                if (skinAssessment.journeyProgress[getJourneyStepKey(step)]) {
+                    point.classList.add('active');
+                } else {
+                    point.classList.remove('active');
+                }
+            });
+        }
+
+        function getJourneyStepKey(step) {
+            const stepKeys = {
+                '1': 'awareness',
+                '2': 'problemIdentification',
+                '3': 'exploration',
+                '4': 'consultation',
+                '5': 'decisionMaking',
+                '6': 'checkout',
+                '7': 'followUp'
+            };
+            return stepKeys[step];
+        }
+
+        function showJourneyStepDetails(step) {
+            const stepDetails = {
+                '1': { title: 'Tahap Kesadaran', description: 'Calon pelanggan mengakses website DREAMJOURNEY setelah terpapar konten edukatif di media digital.' },
+                '2': { title: 'Pengenalan Masalah Kulit', description: 'Pelanggan diberikan informasi awal mengenai berbagai permasalahan kulit beserta karakteristik dan faktor pemicunya.' },
+                '3': { title: 'Eksplorasi & Validasi Kebutuhan', description: 'Pelanggan berinteraksi secara aktif dengan website melalui pertanyaan reflektif dan formulir identifikasi kondisi kulit.' },
+                '4': { title: 'Konsultasi Ringan Digital', description: 'Berdasarkan hasil eksplorasi sebelumnya, pelanggan memperoleh rekomendasi perawatan dan produk yang sesuai.' },
+                '5': { title: 'Pengambilan Keputusan', description: 'Produk yang ditampilkan merupakan hasil rekomendasi yang telah disesuaikan dengan kebutuhan pelanggan.' },
+                '6': { title: 'Checkout', description: 'Pelanggan diarahkan untuk menyelesaikan transaksi melalui sistem yang telah disediakan.' },
+                '7': { title: 'Follow-up', description: 'Perjalanan skincare tidak berhenti setelah pembelian, hubungan pelanggan dijaga secara berkelanjutan.' }
+            };
+            
+            const detail = stepDetails[step];
+            const modalContent = document.getElementById('journeyModalContent');
+            const isCompleted = skinAssessment.journeyProgress[getJourneyStepKey(step)];
+            
+            modalContent.innerHTML = `
+                <h3>${detail.title}</h3>
+                <p>${detail.description}</p>
+                <div style="margin-top: 20px; padding: 15px; background-color: ${isCompleted ? 'rgba(168, 195, 177, 0.2)' : 'rgba(244, 182, 194, 0.2)'}; border-radius: 10px;">
+                    <p><strong>Status:</strong> ${isCompleted ? '✓ Selesai' : '● Dalam proses'}</p>
+                </div>
+                ${!isCompleted ? `<button class="btn btn-primary" style="margin-top: 20px; width: 100%;" id="gotoStep${step}">Lanjut ke Tahap Ini</button>` : ''}
+            `;
+            
+            document.getElementById('journeyModal').style.display = 'flex';
+            
+            // Tambah event listener untuk tombol lanjut
+            if (!isCompleted) {
+                document.getElementById(`gotoStep${step}`).addEventListener('click', function() {
+                    navigateToStep(step);
+                    document.getElementById('journeyModal').style.display = 'none';
+                });
+            }
+        }
+
+        function navigateToStep(step) {
+            const stepNavigation = {
+                '1': '#home',
+                '2': '#journey',
+                '3': '#education',
+                '4': '#consultation',
+                '5': '#recommendations',
+                '6': '#checkout',
+                '7': '#followup'
+            };
+            
+            const targetSection = document.querySelector(stepNavigation[step]);
+            if (targetSection) {
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function showJourneyOverview() {
+            const modalContent = document.getElementById('journeyModalContent');
+            let progressHTML = '';
+            
+            const journeySteps = [
+                { key: 'awareness', title: 'Tahap Kesadaran', completed: skinAssessment.journeyProgress.awareness },
+                { key: 'problemIdentification', title: 'Pengenalan Masalah Kulit', completed: skinAssessment.journeyProgress.problemIdentification },
+                { key: 'exploration', title: 'Eksplorasi & Validasi Kebutuhan', completed: skinAssessment.journeyProgress.exploration },
+                { key: 'consultation', title: 'Konsultasi Ringan Digital', completed: skinAssessment.journeyProgress.consultation },
+                { key: 'decisionMaking', title: 'Pengambilan Keputusan', completed: skinAssessment.journeyProgress.decisionMaking },
+                { key: 'checkout', title: 'Checkout', completed: skinAssessment.journeyProgress.checkout },
+                { key: 'followUp', title: 'Follow-up', completed: skinAssessment.journeyProgress.followUp }
+            ];
+            
+            journeySteps.forEach((step, index) => {
+                progressHTML += `
+                    <div style="margin-bottom: 15px; padding: 15px; background-color: ${step.completed ? 'rgba(168, 195, 177, 0.2)' : 'rgba(244, 182, 194, 0.1)'}; border-radius: 10px; border-left: 5px solid ${step.completed ? 'var(--sage-green)' : 'var(--soft-pink)'};">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${index + 1}. ${step.title}</strong>
+                                <p style="margin-top: 5px; font-size: 0.9rem;">${getStepDescription(step.key)}</p>
+                            </div>
+                            <span style="color: ${step.completed ? 'var(--sage-green)' : 'var(--dark-gray)'}; font-weight: bold;">
+                                ${step.completed ? '✓ Selesai' : '● Dalam proses'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Hitung progress
+            const totalSteps = journeySteps.length;
+            const completedSteps = journeySteps.filter(step => step.completed).length;
+            const progressPercentage = Math.round((completedSteps / totalSteps) * 100);
+            
+            modalContent.innerHTML = `
+                <h3>Ringkasan Perjalanan Anda</h3>
+                <div style="margin: 20px 0; background-color: #f0f0f0; border-radius: 10px; height: 20px;">
+                    <div style="width: ${progressPercentage}%; background-color: var(--dark-pink); height: 100%; border-radius: 10px; transition: width 0.5s ease;"></div>
+                </div>
+                <p style="text-align: center; font-weight: bold;">Progress: ${completedSteps}/${totalSteps} tahap (${progressPercentage}%)</p>
+                ${progressHTML}
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" id="resetJourneyBtn">Mulai Ulang Journey</button>
+                </div>
+            `;
+            
+            document.getElementById('journeyModal').style.display = 'flex';
+            
+            // Event listener untuk tombol reset
+            document.getElementById('resetJourneyBtn').addEventListener('click', function() {
+                showConfirmationModal(
+                    'Reset Journey',
+                    'Apakah Anda yakin ingin memulai ulang perjalanan? Semua progress akan dihapus.',
+                    function() {
+                        // Reset semua data
+                        skinAssessment = {
+                            skinType: '',
+                            mainConcern: '',
+                            severity: '',
+                            goal: '',
+                            journeyProgress: {
+                                awareness: true,
+                                problemIdentification: false,
+                                exploration: false,
+                                consultation: false,
+                                decisionMaking: false,
+                                checkout: false,
+                                followUp: false
+                            }
+                        };
+                        
+                        cart = [];
+                        saveCart();
+                        updateCartDisplay();
+                        updateJourneyProgress();
+                        updateJourneyVisualization();
+                        
+                        document.getElementById('journeyModal').style.display = 'none';
+                        showNotification('Journey telah direset. Mulai kembali dari awal!');
+                        document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
+                    }
+                );
+            });
+        }
+
+        function getStepDescription(key) {
+            const descriptions = {
+                'awareness': 'Mengakses website setelah terpapar konten edukatif',
+                'problemIdentification': 'Memahami masalah kulit melalui assessment',
+                'exploration': 'Mempelajari informasi tentang masalah kulit',
+                'consultation': 'Mendapatkan rekomendasi berdasarkan kondisi kulit',
+                'decisionMaking': 'Memilih produk yang direkomendasikan',
+                'checkout': 'Menyelesaikan proses pembelian',
+                'followUp': 'Mendapatkan panduan setelah pembelian'
+            };
+            return descriptions[key] || '';
+        }
+
+        function updateJourneyProgress() {
+            // Simpan progress ke localStorage
+            localStorage.setItem('dreamjourney_assessment', JSON.stringify(skinAssessment));
+        }
+
+        function setupSectionObserver() {
+            // Intersection Observer untuk animasi section
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        function setupNavigationButtons() {
+            // Tambah event listener untuk kartu edukasi
+            document.querySelectorAll('.education-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const educationType = this.getAttribute('data-education');
+                    showNotification(`Anda mempelajari tentang: ${educationType.replace('-', ' ')}`);
+                });
+            });
+            
+            // Tambah event listener untuk kartu produk
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const productName = this.querySelector('.product-name').textContent;
+                    showNotification(`Klik "Tambah ke Keranjang" untuk menambahkan ${productName} ke keranjang Anda.`);
+                });
+            });
+            
+            // Tambah event listener untuk kartu follow-up
+            document.querySelectorAll('.followup-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const cardTitle = this.querySelector('h3').textContent;
+                    showNotification(`Fitur ${cardTitle} akan aktif setelah pembelian.`);
+                });
+            });
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            // Sembunyikan setelah 3 detik
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Animasi header saat scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(244, 182, 194, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(74, 74, 74, 0.15)';
+            } else {
+                header.style.backgroundColor = 'rgba(244, 182, 194, 0.95)';
+                header.style.boxShadow = '0 2px 15px rgba(74, 74, 74, 0.1)';
+            }
+        });
+
+        // FUNGSI DARI KODE KEDUA UNTUK TOMBOL-TOMBOL INTERAKTIF
+        function setupFollowUpButtons() {
+            // Dapatkan elemen tombol
+            const reminderBtn = document.getElementById('reminderBtn');
+            const tipsBtn = document.getElementById('tipsBtn');
+            const checkinBtn = document.getElementById('checkinBtn');
+            const recommendationBtn = document.getElementById('recommendationBtn');
+            const searchBtn = document.querySelector('.search-btn');
+            const searchInput = document.querySelector('.search-input');
+            
+            // Elemen modal
+            const modal = document.getElementById('actionModal');
+            const modalTitle = document.getElementById('actionModalTitle');
+            const modalBody = document.getElementById('actionModalBody');
+            const closeModal = document.getElementById('closeActionModal');
+            const modalActionBtn = document.getElementById('actionModalActionBtn');
+            
+            // Fungsi untuk menampilkan modal
+            function showActionModal(title, message, buttonText = "Oke") {
+                modalTitle.textContent = title;
+                modalBody.innerHTML = message;
+                modalActionBtn.textContent = buttonText;
+                modal.style.display = 'flex';
+            }
+            
+            // Fungsi untuk menyembunyikan modal
+            function hideActionModal() {
+                modal.style.display = 'none';
+            }
+            
+            // Fungsi untuk simulasi aksi dengan timeout
+            function simulateAction(actionName, duration = 1500) {
+                return new Promise((resolve) => {
+                    console.log(`Memulai aksi: ${actionName}...`);
+                    setTimeout(() => {
+                        console.log(`Aksi ${actionName} selesai.`);
+                        resolve();
+                    }, duration);
+                });
+            }
+            
+            // Event listener untuk tombol reminder
+            if (reminderBtn) {
+                reminderBtn.addEventListener('click', async function() {
+                    reminderBtn.disabled = true;
+                    const originalText = reminderBtn.innerHTML;
+                    reminderBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+                    
+                    await simulateAction("Reminder Penggunaan");
+                    
+                    showActionModal(
+                        "Reminder Penggunaan Diaktifkan", 
+                        "Anda telah berhasil mengatur reminder untuk penggunaan produk. <br><br>" +
+                        "<strong>Jadwal yang diatur:</strong><br>" +
+                        "- Pagi: 07.00 (Pembersihan & Pelembap)<br>" +
+                        "- Malam: 20.00 (Pembersihan & Perawatan)<br><br>" +
+                        "Notifikasi akan dikirim melalui email dan notifikasi aplikasi.",
+                        "Mengerti"
+                    );
+                    
+                    reminderBtn.disabled = false;
+                    reminderBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Reminder Aktif';
+                    reminderBtn.style.backgroundColor = 'var(--sage-green)';
+                });
+            }
+            
+            // Event listener untuk tombol tips
+            if (tipsBtn) {
+                tipsBtn.addEventListener('click', async function() {
+                    tipsBtn.disabled = true;
+                    const originalText = tipsBtn.innerHTML;
+                    tipsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
+                    
+                    await simulateAction("Tips Lanjutan", 1200);
+                    
+                    showActionModal(
+                        "Tips Lanjutan Untuk Anda", 
+                        "<strong>Tips khusus untuk kulit Anda:</strong><br><br>" +
+                        "1. <strong>Dasetkas</strong>: Gunakan produk pembersih dengan pH seimbang<br>" +
+                        "2. <strong>Tira</strong>: Selalu gunakan tabir surya setiap hari<br>" +
+                        "3. <strong>Kutlukas</strong>: Eksfoliasi 2x seminggu untuk kulit cerah<br>" +
+                        "4. <strong>Berkeskus</strong>: Fokus pada area bermasalah dengan produk targeted<br>" +
+                        "5. <strong>Meneras</strong>: Konsisten dalam rutinitas perawatan<br>" +
+                        "6. <strong>Kulti</strong>: Sesuaikan perawatan dengan perubahan musim<br>" +
+                        "7. <strong>Ando</strong>: Minum air yang cukup untuk hidrasi dari dalam<br><br>" +
+                        "Tips ini telah disesuaikan dengan profil kulit Anda.",
+                        "Simpan Tips"
+                    );
+                    
+                    tipsBtn.disabled = false;
+                    tipsBtn.innerHTML = '<i class="fas fa-book-open"></i> Tips Dibuka';
+                    tipsBtn.style.backgroundColor = 'var(--sage-green)';
+                });
+            }
+            
+            // Event listener untuk tombol check-in
+            if (checkinBtn) {
+                checkinBtn.addEventListener('click', async function() {
+                    checkinBtn.disabled = true;
+                    const originalText = checkinBtn.innerHTML;
+                    checkinBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memulai...';
+                    
+                    await simulateAction("Check-in Progress", 2000);
+                    
+                    showActionModal(
+                        "Check-in Progress Dimulai", 
+                        "Check-in progress telah dimulai untuk memantau perkembangan kulit Anda.<br><br>" +
+                        "<strong>Proses yang akan dilakukan:</strong><br>" +
+                        "1. Evaluasi kondisi kulit saat ini<br>" +
+                        "2. Perbandingan dengan kondisi 2 minggu lalu<br>" +
+                        "3. Penyesuaian rekomendasi jika diperlukan<br>" +
+                        "4. Penjadwalan follow-up berikutnya<br><br>" +
+                        "Hasil check-in akan tersedia dalam 24 jam.",
+                        "Lanjutkan Check-in"
+                    );
+                    
+                    checkinBtn.disabled = false;
+                    checkinBtn.innerHTML = '<i class="fas fa-user-check"></i> Check-in Berjalan';
+                    checkinBtn.style.backgroundColor = 'var(--sage-green)';
+                });
+            }
+            
+            // Event listener untuk tombol rekomendasi
+            if (recommendationBtn) {
+                recommendationBtn.addEventListener('click', async function() {
+                    recommendationBtn.disabled = true;
+                    const originalText = recommendationBtn.innerHTML;
+                    recommendationBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menganalisis...';
+                    
+                    await simulateAction("Rekomendasi Personal", 1800);
+                    
+                    showActionModal(
+                        "Rekomendasi Personal Anda", 
+                        "Berdasarkan analisis perkembangan kulit Anda, berikut rekomendasi kami:<br><br>" +
+                        "<strong>Produk yang direkomendasikan:</strong><br>" +
+                        "1. Serum Vitamin C untuk kecerahan kulit<br>" +
+                        "2. Pelembap dengan hyaluronic acid untuk hidrasi<br>" +
+                        "3. Masker clay 1x seminggu untuk pori-pori<br><br>" +
+                        "<strong>Perubahan rutinitas:</strong><br>" +
+                        "- Tingkatkan penggunaan tabir surya ke SPF 50+<br>" +
+                        "- Tambahkan double cleansing di malam hari<br><br>" +
+                        "Rekomendasi ini akan diperbarui setelah check-in berikutnya.",
+                        "Terima Rekomendasi"
+                    );
+                    
+                    recommendationBtn.disabled = false;
+                    recommendationBtn.innerHTML = '<i class="fas fa-magic"></i> Rekomendasi Siap';
+                    recommendationBtn.style.backgroundColor = 'var(--sage-green)';
+                });
+            }
+            
+            // Event listener untuk tombol search
+            if (searchBtn && searchInput) {
+                searchBtn.addEventListener('click', function() {
+                    const query = searchInput.value.trim();
+                    if (query) {
+                        showActionModal(
+                            "Hasil Pencarian", 
+                            `Menampilkan hasil pencarian untuk: <strong>"${query}"</strong><br><br>` +
+                            "1. Artikel: Tips perawatan kulit musim panas<br>" +
+                            "2. Produk: Serum Vitamin C DreamJourney<br>" +
+                            "3. Konsultasi: Pakar kulit tersedia hari ini<br><br>" +
+                            "Klik item di atas untuk melihat detail lengkap.",
+                            "Tutup Hasil"
+                        );
+                    } else {
+                        showActionModal(
+                            "Pencarian Kosong", 
+                            "Silakan masukkan kata kunci pencarian di kolom pencarian.",
+                            "Mengerti"
+                        );
+                    }
+                });
+                
+                // Event listener untuk pencarian dengan tombol Enter
+                searchInput.addEventListener('keypress', function(event) {
+                    if (event.key === 'Enter') {
+                        searchBtn.click();
+                    }
+                });
+            }
+            
+            // Event listener untuk menutup modal
+            if (closeModal && modalActionBtn) {
+                closeModal.addEventListener('click', hideActionModal);
+                modalActionBtn.addEventListener('click', hideActionModal);
+                
+                // Tutup modal jika mengklik di luar konten modal
+                window.addEventListener('click', function(event) {
+                    if (event.target === modal) {
+                        hideActionModal();
+                    }
+                });
+            }
+            
+            // Log status awal
+            console.log("🎨 DREAMJOURNEY - Semua tombol siap digunakan!");
+            console.log("- Tombol Reminder: Siap ✅");
+            console.log("- Tombol Tips: Siap ✅");
+            console.log("- Tombol Check-in: Siap ✅");
+            console.log("- Tombol Rekomendasi: Siap ✅");
+            console.log("- Checkout: Sudah berfungsi ✅");
+        }
+    </script>
+</body>
+</html>
